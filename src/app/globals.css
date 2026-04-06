@@ -1,26 +1,102 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* 젠 컬러 시스템: 먹색 베이스 + 적갈/주홍 포인트 */
+  --color-primary: #9a3b3b;       /* 적갈 — 주요 포인트 */
+  --color-primary-light: #c4605a; /* 밝은 주홍 */
+  --color-primary-dark: #6b2626;  /* 진한 적갈 */
+  --color-accent: #b8860b;        /* 고금색 서브 포인트 */
+  --color-ink: #1c1917;           /* 먹색 */
+  --color-ink-light: #44403c;     /* 연한 먹색 */
+  --color-paper: #f7f5f2;         /* 한지 배경 */
+  --color-paper-warm: #f0ece5;    /* 따뜻한 한지 */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--color-paper);
+}
+
+/* ── 오행 색상 (젠 톤 다운) ── */
+.oh-wood  { color: #3d6b4f; }
+.oh-fire  { color: #9a3b3b; }
+.oh-earth { color: #8b7335; }
+.oh-metal { color: #5c5c5c; }
+.oh-water { color: #2c4a6e; }
+
+/* ── 분석 텍스트 스타일 ── */
+.analysis-text h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #d6d0c4;
+  color: var(--color-ink);
+}
+
+.analysis-text p {
+  line-height: 1.9;
+  margin-bottom: 1rem;
+  color: var(--color-ink-light);
+}
+
+.analysis-text strong {
+  color: var(--color-ink);
+}
+
+/* ── 동양 문양 구분선 ── */
+.divider-oriental {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c4a87a;
+}
+.divider-oriental::before,
+.divider-oriental::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d6d0c4, transparent);
+}
+
+/* ── 한지 텍스처 (미묘한 노이즈) ── */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='60' height='60' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ── 전통 격자 패턴 (사주 카드용) ── */
+.pattern-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10h20M10 0v20' stroke='%23d6d0c4' stroke-width='0.3' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+/* ── 구름 문양 (공유 카드 배경) ── */
+.pattern-cloud {
+  background-image: url("data:image/svg+xml,%3Csvg width='200' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 70 Q50 30 80 50 Q100 20 130 45 Q150 15 170 50 Q190 30 190 70' fill='none' stroke='%23ffffff' stroke-width='0.8' opacity='0.08'/%3E%3Cpath d='M10 85 Q30 55 60 70 Q80 40 110 60 Q130 35 150 65 Q170 45 180 80' fill='none' stroke='%23ffffff' stroke-width='0.6' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* ── 얇은 스크롤바 ── */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #c4b9a8;
+  border-radius: 2px;
+}
+
+/* ── 스크롤 마진 ── */
+.scroll-mt-24 {
+  scroll-margin-top: 6rem;
+}
+
+/* ── 포커스 링 (적갈 톤) ── */
+input:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(154, 59, 59, 0.2);
+  border-color: #9a3b3b;
 }
